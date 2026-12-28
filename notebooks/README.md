@@ -2,6 +2,12 @@
 
 按能力阶段分目录，编号保持全局连续。01–17 主要沿 Hugging Face 生态展开；18 补充 PyTorch 底层训练循环。
 
+## 配套入口
+
+- [HF 探索打卡](https://logic77lhl.github.io/hf-quest/)：规划 Hugging Face 的 42 课路径并记录探索进度；课程代码与实验见下方索引。
+- [十三个尝试](https://logic77lhl.github.io/)：查看实际项目与在线 Demo；本目录聚焦课程化、可复现的练习。
+- [Stanford AI 课程地图](https://logic77lhl.github.io/stanford-ai-courses/) 和 [AI Atlas](https://logic77lhl.github.io/ai-atlas/)：扩展课程来源与 AI 主题地图。
+
 | 阶段 | 目录 | 主题 |
 |---|---|---|
 | 01 | [`01-foundations/`](01-foundations/) | Hub、Datasets、Transformers、最小流水线 |
