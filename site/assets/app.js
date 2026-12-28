@@ -138,13 +138,20 @@ function makeCourseCard(course) {
   footer.className = "course-card-footer";
   const category = document.createElement("span");
   category.textContent = routes[course.category].title.split(" · ")[0];
-  const link = document.createElement("a");
-  link.href = `https://github.com/logic77lhl/ai-engineering-lab/blob/main/notebooks/${course.path}`;
-  link.target = "_blank";
-  link.rel = "noreferrer";
-  link.setAttribute("aria-label", `在 GitHub 上打开第 ${course.number} 课 ${course.title} Notebook`);
-  link.innerHTML = "打开 Notebook <span aria-hidden=\"true\">↗</span>";
-  footer.append(category, link);
+  const actions = document.createElement("div");
+  actions.className = "course-actions";
+  const reader = document.createElement("a");
+  reader.href = `lessons/${String(course.number).padStart(2, "0")}.html`;
+  reader.setAttribute("aria-label", `在课程站阅读第 ${course.number} 课 ${course.title}`);
+  reader.textContent = "网页阅读";
+  const source = document.createElement("a");
+  source.href = `https://github.com/logic77lhl/ai-engineering-lab/blob/main/notebooks/${course.path}`;
+  source.target = "_blank";
+  source.rel = "noreferrer";
+  source.setAttribute("aria-label", `在 GitHub 上打开第 ${course.number} 课 ${course.title} Notebook`);
+  source.innerHTML = "Notebook 源码 <span aria-hidden=\"true\">↗</span>";
+  actions.append(reader, source);
+  footer.append(category, actions);
   card.append(head, title, summary, footer);
   return card;
 }

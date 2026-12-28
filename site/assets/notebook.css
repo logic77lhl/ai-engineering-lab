@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f4ee;
+  --ink: #171b1a;
+  --muted: #6f766e;
+  --line: #dedfd6;
+  --lime: #d7fa6b;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: #42633e; text-underline-offset: 3px; }
+a:hover { color: #1d4727; }
+.reader-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px max(24px, calc((100vw - 1180px) / 2)); border-bottom: 1px solid var(--line); background: #fbfaf6; }
+.reader-brand { color: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: -.08em; text-decoration: none; }
+.reader-brand span { color: #78953f; }
+.reader-count, .reader-eyebrow { color: #788348; font: 10px "Cascadia Code", Consolas, monospace; letter-spacing: .08em; }
+.reader-header nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.reader-header nav a, .reader-footer a { font-size: 11px; font-weight: 600; text-decoration: none; }
+.reader-shell { max-width: 1040px; margin: 35px auto 70px; padding: 0 22px; }
+.reader-eyebrow { margin: 0 0 12px; }
+.reader-notice { margin-bottom: 24px; padding: 17px 19px; border: 1px solid #d5dcc2; border-left: 4px solid #a9cb55; border-radius: 4px; background: #f1f5e5; color: #3b4739; font-size: 12px; line-height: 1.7; }
+.reader-notice strong { font-size: 13px; }
+.reader-notice p { margin: 7px 0 0; }
+.reader-notice code { padding: 2px 5px; border-radius: 3px; background: #e4e9d8; font: 11px Consolas, monospace; }
+.notebook-content { padding: clamp(20px, 5vw, 58px); border: 1px solid #e6e5dc; border-radius: 5px; background: #fffefa; box-shadow: 0 12px 40px #17201408; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.notebook-content .cell { margin: 0 0 21px; }
+.notebook-content .prompt { display: none; }
+.notebook-content h1, .notebook-content h2, .notebook-content h3, .notebook-content h4 { line-height: 1.35; letter-spacing: -.025em; }
+.notebook-content h1 { margin-top: 0; font-size: clamp(25px, 4vw, 36px); }
+.notebook-content h2 { margin-top: 1.8em; padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: 23px; }
+.notebook-content h3 { margin-top: 1.5em; font-size: 18px; }
+.notebook-content p, .notebook-content li { color: #303833; }
+.notebook-content blockquote { margin-left: 0; padding: 5px 16px; border-left: 3px solid #b5cd79; color: var(--muted); background: #f7f8f2; }
+.notebook-content table { width: 100%; margin: 17px 0; border-collapse: collapse; font-size: 12px; }
+.notebook-content th, .notebook-content td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; }
+.notebook-content th { background: #f2f3ec; }
+.notebook-content pre { max-width: 100%; overflow-x: auto; padding: 15px 17px; border: 1px solid #e5e6df; border-radius: 4px; background: #f6f7f3; color: #202923; font: 12px/1.65 "Cascadia Code", Consolas, monospace; tab-size: 4; }
+.notebook-content code { font-family: "Cascadia Code", Consolas, monospace; }
+.notebook-content p code, .notebook-content li code { padding: 1px 4px; border-radius: 3px; background: #eef0e8; font-size: .9em; }
+.notebook-content img { max-width: 100%; height: auto; }
+.notebook-content .output_area { overflow-x: auto; }
+.notebook-content .output_text pre { margin-top: 5px; background: #fafaf7; }
+.interactive-omission { margin: 8px 0; padding: 12px 14px; border: 1px dashed #c3a864; border-radius: 4px; background: #fff8e6; color: #68572e; font-size: 12px; }
+.reader-footer { max-width: 1040px; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 auto; padding: 13px 22px; border-top: 1px solid var(--line); }
+.reader-footer span { color: #858b82; font-size: 10px; }
+@media (max-width: 680px) {
+  .reader-header { align-items: flex-start; flex-wrap: wrap; padding: 13px 17px; }
+  .reader-count { margin-left: auto; padding-top: 3px; }
+  .reader-header nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .reader-header nav a { font-size: 10px; }
+  .reader-shell { margin: 24px auto 48px; padding: 0 13px; }
+  .notebook-content { padding: 20px 15px; font-size: 13px; }
+  .reader-footer { align-items: flex-start; flex-direction: column; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

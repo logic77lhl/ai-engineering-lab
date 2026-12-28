@@ -130,8 +130,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .course-card h4 { margin: 12px 0 5px; font: 600 13px var(--display); }
 .course-card > p { margin: 0; color: #aab3ab; font-size: 10px; line-height: 1.65; }
 .course-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; color: #89978b; font-size: 9px; }
-.course-card-footer a { color: #d8e8a4; font-weight: 600; }
-.course-card-footer a:hover { color: white; }
+.course-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.course-actions a { color: #d8e8a4; font-weight: 600; }
+.course-actions a:first-child { color: #c1ccc1; }
+.course-actions a:hover { color: white; }
 .empty-state { padding: 45px 10px; color: #c4ccc4; text-align: center; font-size: 13px; }
 .empty-state[hidden] { display: none; }
 .empty-state button { display: block; margin: 12px auto; border: 0; background: none; color: var(--lime); cursor: pointer; font-size: 11px; }

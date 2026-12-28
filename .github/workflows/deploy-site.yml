@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "notebooks/**/*.ipynb"
+      - "scripts/build_site_notebooks.py"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
 
@@ -26,6 +30,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Install the static Notebook renderer
+        run: |
+          uv python install 3.13
+          uv sync --locked --only-group notebooks --no-install-project
+      - name: Render Notebook reading pages
+        run: uv run --locked --no-sync python scripts/build_site_notebooks.py
       - name: Validate static site assets
         run: |
           node --check site/assets/app.js

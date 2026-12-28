@@ -36,6 +36,21 @@ uv sync --locked --group notebooks --extra web --extra pytorch
 - [Stanford AI 课程地图](https://logic77lhl.github.io/stanford-ai-courses/)：按课程脉络探索 AI/ML 主题，与本仓库的课程实验互相参照。
 - [AI Atlas · AI 系统地图](https://logic77lhl.github.io/ai-atlas/)：AI 概念关系与边界的地图，适合补充课程索引之外的全局视角。
 
+### Notebook 的网页阅读与实际运行
+
+课程站的“网页阅读”是从仓库 `.ipynb` 自动生成的只读页面，便于先浏览代码、说明和已保存输出；旁边的“Notebook 源码”仍是唯一需要维护、可在本地执行的原始文件。网页不会执行单元格，也不会把未运行的结果伪装成实测。生成页会过滤依赖本机服务的交互输出、隐藏 Notebook 中的绝对本机路径，并把指向仓库文件的相对链接转换成源码链接。
+
+本地预览网站时，在仓库根目录执行：
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = ".venv-site"
+uv sync --locked --only-group notebooks --no-install-project
+uv run --locked --no-sync python scripts/build_site_notebooks.py
+uv run --locked --no-sync python -m http.server 8000 --directory site
+```
+
+这会使用独立的 `.venv-site/`，不改动 `.venv/` 的课程运行环境。随后打开 <http://127.0.0.1:8000>。GitHub Actions 会在课程、Notebook 或阅读器构建依赖更新时，自动生成页面并部署；日常写 Notebook 仍在 Jupyter 中进行，毋须手工维护 HTML 副本。`nbconvert` 已纳入 `notebooks` 依赖组，因此标准 setup 也能直接运行生成器。
+
 ## 环境与内核
 
 | 项目 | 说明 |
