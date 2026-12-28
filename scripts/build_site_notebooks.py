@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from html import escape, unescape
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit, urlunsplit
@@ -23,6 +24,37 @@ IFRAME = re.compile(r"<iframe\b[^>]*>.*?</iframe\s*>", re.IGNORECASE | re.DOTALL
 SCRIPT = re.compile(r"<script\b[^>]*>.*?</script\s*>", re.IGNORECASE | re.DOTALL)
 HTML_TAG = re.compile(r"<(?P<tag>a|img)\b(?P<attrs>[^>]*)>", re.IGNORECASE)
 HTML_ATTRIBUTE = re.compile(r'(?P<name>href|src)="(?P<value>[^"]+)"', re.IGNORECASE)
+
+
+class HeadingCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.headings: list[tuple[str, str]] = []
+        self.current_id: str | None = None
+        self.current_text: list[str] = []
+        self.skip_anchor = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "h2":
+            self.current_id = attributes.get("id")
+            self.current_text = []
+        elif tag == "a" and attributes.get("class") == "anchor-link":
+            self.skip_anchor = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self.skip_anchor:
+            self.skip_anchor = False
+        elif tag == "h2" and self.current_id:
+            title = " ".join("".join(self.current_text).split())
+            if title:
+                self.headings.append((self.current_id, title))
+            self.current_id = None
+            self.current_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self.current_id and not self.skip_anchor:
+            self.current_text.append(data)
 
 
 def cell_text(cell: nbformat.NotebookNode) -> str:
@@ -84,11 +116,47 @@ def rewrite_local_links(fragment: str, notebook_path: Path) -> str:
     return HTML_TAG.sub(rewrite_tag, fragment)
 
 
+def chapter_navigation(fragment: str) -> str:
+    collector = HeadingCollector()
+    collector.feed(fragment)
+    if not collector.headings:
+        return ""
+
+    links = "".join(
+        f'<li><a href="#{escape(anchor, quote=True)}">{escape(title)}</a></li>'
+        for anchor, title in collector.headings
+    )
+    return (
+        '<nav class="reader-toc" aria-label="本课章节跳转">'
+        "<strong>本课章节跳转</strong>"
+        f"<ol>{links}</ol></nav>"
+    )
+
+
+def lesson_pager(previous: int | None, following: int | None) -> str:
+    previous_link = (
+        f'<a href="{previous:02d}.html">← 第 {previous:02d} 课</a>'
+        if previous is not None
+        else '<span aria-disabled="true">已经是第一课</span>'
+    )
+    following_link = (
+        f'<a href="{following:02d}.html">第 {following:02d} 课 →</a>'
+        if following is not None
+        else '<span aria-disabled="true">已经是最后一课</span>'
+    )
+    return (
+        '<nav class="lesson-pager" aria-label="前后课程导航">'
+        f"{previous_link}{following_link}</nav>"
+    )
+
+
 def reading_page(
     number: int,
     title: str,
     notebook_path: Path,
     notebook: nbformat.NotebookNode,
+    previous: int | None,
+    following: int | None,
 ) -> str:
     title = LOCAL_PATH.sub("[本机路径已隐藏]", title)
     notebook = deepcopy(notebook)
@@ -112,6 +180,7 @@ def reading_page(
     fragment = IFRAME.sub(omit_interactive_output, fragment)
     fragment = SCRIPT.sub(omit_interactive_output, fragment)
     fragment = rewrite_local_links(fragment, notebook_path)
+    toc = chapter_navigation(fragment)
     if LOCAL_PATH.search(fragment):
         raise ValueError(f"Local absolute path remains in lesson {number:02d}.")
     if "<iframe" in fragment.lower() or "<script" in fragment.lower():
@@ -162,6 +231,7 @@ def reading_page(
         f'<a href="{download_url}" target="_blank" rel="noreferrer">下载 .ipynb ↓</a>'
         "</nav></header>"
     )
+    pager = lesson_pager(previous, following)
     footer = (
         '<footer class="reader-footer">'
         f'<a href="{back_url}">返回课程地图</a>'
@@ -174,12 +244,13 @@ def reading_page(
         '<html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{heading_title} · AI Engineering Lab</title>"
-        '<link rel="stylesheet" href="../assets/notebook.css">'
+        '<link rel="stylesheet" href="../assets/notebook.css?v=classic-reader-1">'
         "</head><body>"
         f"{header}<main class=\"reader-shell\"><p class=\"reader-eyebrow\">"
         f"LESSON {number:02d} / 28 · {heading_title}</p>{intro}"
+        f"{pager}{toc}"
         f'<article class="notebook-content" aria-label="Notebook 阅读内容">{fragment}</article>'
-        f"</main>{footer}</body></html>"
+        f"{pager}</main>{footer}</body></html>"
     )
 
 
@@ -188,7 +259,7 @@ def main() -> None:
     if not notebooks:
         raise FileNotFoundError(f"No notebooks found in {NOTEBOOKS}")
 
-    lessons: dict[int, tuple[str, str]] = {}
+    lessons: dict[int, tuple[Path, nbformat.NotebookNode, str]] = {}
     for notebook_path in notebooks:
         match = LESSON_NUMBER.match(notebook_path.stem)
         if not match:
@@ -198,8 +269,7 @@ def main() -> None:
             raise ValueError(f"Duplicate Notebook number: {number:02d}")
         notebook = nbformat.read(notebook_path, as_version=4)
         title = lesson_title(notebook, number)
-        page = reading_page(number, title, notebook_path, notebook)
-        lessons[number] = (title, page)
+        lessons[number] = (notebook_path, notebook, title)
 
     if not lessons:
         raise ValueError(f"No numbered lesson notebooks found in {NOTEBOOKS}")
@@ -210,7 +280,12 @@ def main() -> None:
         if existing.name not in expected_files:
             existing.unlink()
 
-    for number, (_, page) in lessons.items():
+    numbers = sorted(lessons)
+    for index, number in enumerate(numbers):
+        notebook_path, notebook, title = lessons[number]
+        previous = numbers[index - 1] if index > 0 else None
+        following = numbers[index + 1] if index + 1 < len(numbers) else None
+        page = reading_page(number, title, notebook_path, notebook, previous, following)
         (LESSONS / f"{number:02d}.html").write_text(page, encoding="utf-8")
 
     print(f"Rendered {len(lessons)} static Notebook reading pages to {LESSONS.relative_to(ROOT)}.")
