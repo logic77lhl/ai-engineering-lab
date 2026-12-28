@@ -27,12 +27,15 @@ a:hover { color: #1d4727; }
 .notebook-content { padding: clamp(20px, 5vw, 58px); border: 1px solid #e6e5dc; border-radius: 5px; background: #fffefa; box-shadow: 0 12px 40px #17201408; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 .notebook-content .cell { margin: 0 0 21px; }
 .notebook-content .text_cell .prompt { display: none; }
-.notebook-content .code_cell { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 12px; margin: 0 0 26px; }
-.notebook-content .code_cell > .input_prompt { grid-column: 1; grid-row: 1; display: block; padding-top: 12px; color: #356b96; text-align: right; font: 11px/1.5 "Cascadia Code", Consolas, monospace; }
-.notebook-content .code_cell > .input_area { grid-column: 2; grid-row: 1; min-width: 0; margin: 0; overflow-x: auto; border: 1px solid #cbd5df; border-radius: 4px; background: #f5f8fb; }
+.notebook-content .code_cell { margin: 0 0 26px; }
+.notebook-content .code_cell > .input { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 12px; align-items: start; }
+.notebook-content .code_cell > .input > .input_prompt { display: block; padding-top: 12px; color: #356b96; text-align: right; font: 11px/1.5 "Cascadia Code", Consolas, monospace; }
+.notebook-content .code_cell > .input > .inner_cell { min-width: 0; }
+.notebook-content .code_cell > .output_wrapper { min-width: 0; margin: 8px 0 0 88px; overflow-x: auto; }
+.notebook-content .input_area { margin: 0; overflow-x: auto; border: 1px solid #cbd5df; border-radius: 4px; background: #f5f8fb; }
 .notebook-content .input_area::before { display: block; padding: 6px 12px; border-bottom: 1px solid #dce3ea; color: #58758d; content: "输入代码"; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
 .notebook-content .input_area .highlight { padding: 11px 13px; }
-.notebook-content .code_cell > .output_area { grid-column: 2; grid-row: 2; min-width: 0; margin: 0; padding: 0; overflow-x: auto; border: 1px solid #e5d7c3; border-left: 3px solid #d39a45; border-radius: 3px; background: #fffaf2; }
+.notebook-content .output_area { min-width: 0; margin: 0; padding: 0; overflow-x: auto; border: 1px solid #e5d7c3; border-left: 3px solid #d39a45; border-radius: 3px; background: #fffaf2; }
 .notebook-content .output_area::before { display: block; padding: 6px 12px; border-bottom: 1px solid #eee2d1; color: #8a6530; content: "保存的运行结果"; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
 .notebook-content .output_area .prompt { display: none; }
 .notebook-content .output_area .output_subarea { padding: 9px 13px 12px; }
@@ -74,8 +77,9 @@ a:hover { color: #1d4727; }
   .reader-header nav a { font-size: 10px; }
   .reader-shell { margin: 24px auto 48px; padding: 0 13px; }
   .notebook-content { padding: 20px 15px; font-size: 13px; }
-  .notebook-content .code_cell { grid-template-columns: 50px minmax(0, 1fr); gap: 7px; }
-  .notebook-content .code_cell > .input_prompt { padding-top: 9px; font-size: 9px; }
+  .notebook-content .code_cell > .input { grid-template-columns: 50px minmax(0, 1fr); gap: 7px; }
+  .notebook-content .code_cell > .input > .input_prompt { padding-top: 9px; font-size: 9px; }
+  .notebook-content .code_cell > .output_wrapper { margin-left: 57px; }
   .notebook-content pre { font-size: 10px; }
   .reader-toc ol { grid-template-columns: 1fr; }
   .lesson-pager { padding: 10px; }

@@ -244,7 +244,7 @@ def reading_page(
         '<html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{heading_title} · AI Engineering Lab</title>"
-        '<link rel="stylesheet" href="../assets/notebook.css?v=classic-reader-1">'
+        '<link rel="stylesheet" href="../assets/notebook.css?v=classic-reader-2">'
         "</head><body>"
         f"{header}<main class=\"reader-shell\"><p class=\"reader-eyebrow\">"
         f"LESSON {number:02d} / 28 · {heading_title}</p>{intro}"
