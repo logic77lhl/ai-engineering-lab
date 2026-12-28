@@ -7,6 +7,26 @@ AI 与软件工程系统化实战课程，涵盖 Hugging Face、PyTorch、基础
 18–28 延伸到 PyTorch、机器学习/Agent 推理与通用软件工程。参考官方文档及 Hugging Face、Sentence Transformers、Gradio 等开源仓库。
 Notebook 中的估算、模拟和可选硬件路径均明确标注，不把示例结果当作实测结论。
 
+## 新电脑快速复现（Windows）
+
+仓库公开，可直接克隆。需要 Git、VS Code 和 `uv`；`uv` 会安装项目指定的 Python 3.13。
+
+```powershell
+git clone https://github.com/logic77lhl/ai-engineering-lab.git
+Set-Location ai-engineering-lab
+.\scripts\setup.ps1
+```
+
+脚本按提交的锁文件创建主环境、Web/PyTorch 依赖和独立的 Tokenizers v1 环境，注册 05 使用的 Tokenizers v1 内核，并运行全栈测试与依赖自检。VS Code 会从工作区自动发现 `.venv`。首次安装需要网络；PyTorch 会增加下载时间。没有 NVIDIA GPU 也能完成 CPU 教学练习。只想装轻量主环境时运行 `.\scripts\setup.ps1 -SkipPyTorch`；18、20、22 将需要另外安装 PyTorch。
+
+后续更新或手动重建主环境时，在仓库根目录运行：
+
+```powershell
+uv sync --locked --group notebooks --extra web --extra pytorch
+```
+
+`uv.lock` 固定 Python 包版本；`requirements-tokenizers-v1.lock` 单独固定 05 的预发布 Tokenizers 环境。真实 gated/私有模型或外部推理服务仍可能需要网络和 `HF_TOKEN`，普通本地练习不需要 API key。
+
 ## 配套学习入口与项目展示
 
 - [全部站点 · logic77lhl](https://logic77lhl.github.io/sites/)：所有站点的分类目录，可按分类、技术栈和描述检索；用它发现其他可体验项目。
@@ -19,14 +39,14 @@ Notebook 中的估算、模拟和可选硬件路径均明确标注，不把示�
 
 | 项目 | 说明 |
 |---|---|
-| 主环境 | `.venv/`（Python 3.13.14）：`huggingface_hub 2.8.0` / `transformers 5.27.1` / `datasets 5.2.0` / `tokenizers 0.23.3` / `gradio 6.34.0` / `smolagents 1.26.1` / `trackio 0.47.1` / `sentencepiece` / `protobuf` / `pyyaml` + Notebook 依赖 |
-| v1 环境 | `.venv-v1/`（Python 3.13.14）：`tokenizers 1.0.0-rc.6` + `numpy` + `ipykernel`，专供 `05_tokenizers_v1.ipynb` |
-| PyTorch | 默认不安装；18 需要时在仓库根目录执行 `uv sync --extra pytorch`，继续使用 `.venv` / `python3` 内核 |
-| Web API | 默认不增加 Web 依赖；24、27、28 需要 FastAPI/HTTP 测试工具时执行 `uv sync --extra web` |
+| 主环境 | `.venv/`（Python 3.13）；版本由 `uv.lock` 固定，Notebook 工具在 `notebooks` dependency group |
+| v1 环境 | `.venv-v1/`；由 `requirements-tokenizers-v1.lock` 固定，只供 `05_tokenizers_v1.ipynb` 使用 |
+| PyTorch | setup 默认安装；轻量安装可用 `-SkipPyTorch`，之后按需执行 `uv sync --locked --group notebooks --extra pytorch` |
+| Web API | 24、27、28 需要 FastAPI/HTTP 测试工具时执行 `uv sync --locked --group notebooks --extra web` |
 | 内核 | `Python (.venv)`（kernelspec `python3`，01–04、06–18、19–28）与 `Python (tokenizers v1)`（kernelspec `tokenizers-v1`，仅 05） |
-| 免重复选内核 | `.vscode/settings.json` 已配置 `python.defaultInterpreterPath` 与 `jupyter.kernels.excludePythonEnvironments`；另装 `donjayamanne.vscode-default-python-kernel` 扩展；每个 Notebook 已写入对应 kernelspec |
+| 免重复选内核 | `.vscode/settings.json` 使用相对路径指向 `.venv`；安装 VS Code Python 与 Jupyter 扩展；setup 脚本会注册 05 的独立内核 |
 | 缓存与镜像 | 默认使用 Hugging Face 客户端设置；可通过 `HF_ENDPOINT`、`HF_HOME` 自定义 |
-| 可选训练依赖 | 18 通过 `uv sync --extra pytorch` 安装 PyTorch；真实模型推理/微调还需 `peft trl accelerate bitsandbytes`，见 12 文末 |
+| 可选训练依赖 | 真实模型推理/微调还需 `peft trl accelerate bitsandbytes`，见 12 文末 |
 
 ### 内核速查（每个 Notebook 该用哪个）
 

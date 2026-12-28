@@ -2,6 +2,8 @@
 
 按能力阶段分目录，编号保持全局连续。01–17 主要沿 Hugging Face 生态展开；18 补充 PyTorch 底层训练循环。
 
+新电脑建议先在仓库根目录运行 `.\scripts\setup.ps1`。脚本根据锁文件安装主环境和 05 的独立内核，并运行全栈测试；手动设置步骤见根目录 [README](../README.md)。
+
 ## 配套入口
 
 - [全部站点 · logic77lhl](https://logic77lhl.github.io/sites/)：检索个人站点目录，发现课程之外的学习项目和在线 Demo。
@@ -22,7 +24,7 @@
 
 - 除 05 外，使用主环境 kernelspec `python3`（`Python (.venv)`）。
 - 05 使用独立的 `tokenizers-v1` 内核。
-- 18 使用主环境；PyTorch 不在默认依赖中，先在仓库根目录执行 `uv sync --extra pytorch`。
+- 18 使用主环境；需要 PyTorch 时执行 `uv sync --locked --group notebooks --extra pytorch`。
 - 各 Notebook 的数据路径从仓库根目录发现。首次运行建议按编号顺序执行；GPU、网络和凭据要求在对应 Notebook 中标注。
 
 ## 课程索引
@@ -90,7 +92,7 @@
 
 - [22 · CS 349D Inference Systems](10-inference-systems/22_cs349d_inference_systems.ipynb)
 
-20 和 22 使用 PyTorch；如尚未安装，在仓库根目录执行 `uv sync --extra pytorch`。19、21 不需要额外依赖；所有实训均不需要外部 API key。
+20 和 22 使用 PyTorch；如尚未安装，在仓库根目录执行 `uv sync --locked --group notebooks --extra pytorch`。19、21 不需要额外依赖；所有实训均不需要外部 API key。
 
 ## 软件工程基础路线（23–28）
 
@@ -129,4 +131,4 @@
 
 - [28 · Testing, Security, and Deployment](16-software-engineering/28_testing_security_deployment.ipynb)
 
-24、27、28 使用 FastAPI/HTTP 测试依赖，在仓库根目录执行 `uv sync --extra web`。25 使用 Python 内置 SQLite；23、26 不需额外 Python 依赖。配套可运行应用、静态前端、测试与 Docker 文件见 [`fullstack_demo/`](../fullstack_demo/)。
+24、27、28 使用 FastAPI/HTTP 测试依赖，在仓库根目录执行 `uv sync --locked --group notebooks --extra web`。25 使用 Python 内置 SQLite；23、26 不需额外 Python 依赖。配套可运行应用、静态前端、测试与 Docker 文件见 [`fullstack_demo/`](../fullstack_demo/)。
