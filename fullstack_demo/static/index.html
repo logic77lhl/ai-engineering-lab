@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'self'"
+    />
+    <title>本地全栈问答练习</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">FULL-STACK PRACTICE · LOCAL ONLY</p>
+        <h1>本地问答工作台</h1>
+        <p class="intro">
+          前端通过 HTTP 调用 FastAPI，消息和会话写入 SQLite。回答由本地规则生成，不调用真实模型或外部 API。
+        </p>
+      </header>
+
+      <section class="status-row" aria-label="服务状态">
+        <span id="service-status" class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" role="status" aria-live="polite">正在检查服务…</span>
+        <button id="new-conversation" class="secondary" type="button">新建会话</button>
+      </section>
+
+      <section id="messages" class="messages" aria-label="对话记录" aria-live="polite">
+        <p class="empty-state">试试询问“退货政策”或“运费”。</p>
+      </section>
+
+      <form id="message-form" class="composer">
+        <label for="message-input">你的问题</label>
+        <div class="input-row">
+          <input
+            id="message-input"
+            name="message"
+            type="text"
+            maxlength="2000"
+            autocomplete="off"
+            placeholder="例如：退货政策是什么？"
+            required
+          />
+          <button id="send-button" type="submit">发送</button>
+        </div>
+        <p id="error-text" class="error" role="alert"></p>
+        <p class="hint">最多 2,000 字符。不要输入密码、token 或其他敏感信息。</p>
+      </form>
+    </main>
+  </body>
+</html>

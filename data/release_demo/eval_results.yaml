@@ -1,0 +1,15 @@
+model-index:
+- name: hf-practice-demo-classifier
+  results:
+  - task:
+      type: text-classification
+    dataset:
+      name: sample-zh-en
+      type: local/sample.jsonl
+    metrics:
+    - name: Accuracy
+      type: accuracy
+      value: 0.875
+    - name: F1
+      type: f1
+      value: 0.85

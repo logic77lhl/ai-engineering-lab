@@ -1,0 +1,8 @@
+{"text": "这个分词器处理中文的速度很快，输出也和 transformers 完全一致。", "label": "positive"}
+{"text": "加载模型时一直报 401，原来是没接受 gated 模型的许可协议。", "label": "negative"}
+{"text": "datasets 的 map 方法会自动缓存结果，第二次运行几乎瞬间完成。", "label": "positive"}
+{"text": "显存爆了，忘了给模型加 @st.cache_resource 也一样会反复加载。", "label": "negative"}
+{"text": "Tokenizers v1 把可编辑配置和编译后的只读运行对象拆成了两个。", "label": "positive"}
+{"text": "网络不通的时候可以加 local_files_only=True 直接用本地缓存。", "label": "positive"}
+{"text": "脚本每动一下滑块就从头重跑，把大模型放顶层会卡得没法用。", "label": "negative"}
+{"text": "HF_ENDPOINT 指到镜像之后，下载 tokenizer.json 快了很多。", "label": "positive"}

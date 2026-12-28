@@ -1,0 +1,158 @@
+{
+  "added_tokens": [
+    {
+      "content": "[PAD]",
+      "control": false,
+      "id": 0,
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    {
+      "content": "[UNK]",
+      "control": false,
+      "id": 1,
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    {
+      "content": "[CLS]",
+      "control": false,
+      "id": 2,
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    {
+      "content": "[SEP]",
+      "control": false,
+      "id": 3,
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    },
+    {
+      "content": "<MY_TAG>",
+      "control": false,
+      "id": 4,
+      "lstrip": false,
+      "normalized": false,
+      "rstrip": false,
+      "single_word": false,
+      "special": true
+    }
+  ],
+  "decoder": {
+    "cleanup": true,
+    "prefix": "##",
+    "type": "WordPiece"
+  },
+  "model": {
+    "continuing_subword_prefix": "##",
+    "max_input_chars_per_word": 100,
+    "type": "WordPiece",
+    "unk_token": "[UNK]",
+    "vocab": {
+      "[CLS]": 2,
+      "[PAD]": 0,
+      "[SEP]": 3,
+      "[UNK]": 1,
+      "hello": 4,
+      "world": 5,
+      "你好": 6
+    }
+  },
+  "normalizer": {
+    "normalizers": [
+      {
+        "type": "NFKC"
+      },
+      {
+        "type": "Lowercase"
+      }
+    ],
+    "type": "Sequence"
+  },
+  "padding": {
+    "direction": "Right",
+    "pad_id": 0,
+    "pad_to_multiple_of": null,
+    "pad_token": "[PAD]",
+    "pad_type_id": 0,
+    "strategy": {
+      "Fixed": 8
+    }
+  },
+  "piece_normalizer": {
+    "type": "PrefixSpace"
+  },
+  "post_processor": {
+    "pair": [
+      {
+        "ids": [
+          2
+        ],
+        "type_id": 0
+      },
+      {
+        "seq": "A",
+        "type_id": 0
+      },
+      {
+        "ids": [
+          3
+        ],
+        "type_id": 0
+      },
+      {
+        "seq": "B",
+        "type_id": 1
+      },
+      {
+        "ids": [
+          3
+        ],
+        "type_id": 1
+      }
+    ],
+    "single": [
+      {
+        "ids": [
+          2
+        ],
+        "type_id": 0
+      },
+      {
+        "seq": "A",
+        "type_id": 0
+      },
+      {
+        "ids": [
+          3
+        ],
+        "type_id": 0
+      }
+    ],
+    "type": "TemplateProcessing"
+  },
+  "pre_tokenizer": {
+    "type": "BertPreTokenizer"
+  },
+  "role_to_token": null,
+  "truncation": {
+    "direction": "Right",
+    "max_length": 6,
+    "strategy": "LongestFirst",
+    "stride": 0
+  },
+  "version": "2.0"
+}

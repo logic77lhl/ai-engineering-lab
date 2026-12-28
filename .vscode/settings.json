@@ -1,0 +1,15 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "jupyter.kernels.excludePythonEnvironments": [
+    "C:\\Users\\user\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+    "C:\\Users\\user\\.workbuddy\\binaries\\python\\versions\\3.13.12"
+  ],
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
+  "terminal.integrated.env.windows": {
+    "PYTHONUTF8": "1"
+  },
+  "files.exclude": {
+    "**/__pycache__": true
+  }
+}

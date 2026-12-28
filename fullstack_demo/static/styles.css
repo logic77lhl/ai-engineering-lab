@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1b2430;
+  background: #f3f6fa;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.shell {
+  width: min(760px, calc(100% - 32px));
+  margin: 48px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 16px 48px rgb(26 42 66 / 8%);
+}
+
+.eyebrow,
+.hint {
+  color: #607086;
+  font-size: 0.8rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 8px 0;
+}
+
+.intro {
+  max-width: 62ch;
+  line-height: 1.7;
+  color: #526174;
+}
+
+.status-row,
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-row {
+  margin: 24px 0 16px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5a323;
+}
+
+.status-dot.ok {
+  background: #17945b;
+}
+
+.status-dot.error {
+  background: #c43939;
+}
+
+.secondary {
+  margin-left: auto;
+  background: #edf2f7;
+  color: #253247;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 250px;
+  max-height: 440px;
+  overflow: auto;
+  padding: 16px;
+  background: #f7f9fc;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+}
+
+.empty-state {
+  margin: auto;
+  color: #778599;
+}
+
+.message {
+  max-width: 88%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  align-self: flex-end;
+  color: #fff;
+  background: #275dad;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: #e9eef5;
+}
+
+.composer {
+  margin-top: 20px;
+}
+
+.composer label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #b9c5d3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 2px;
+}
+
+button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #275dad;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.error {
+  min-height: 1.5em;
+  color: #a52626;
+}
+
+@media (max-width: 560px) {
+  .shell {
+    margin: 16px auto;
+    padding: 20px;
+  }
+
+  .status-row {
+    flex-wrap: wrap;
+  }
+
+  .message {
+    max-width: 96%;
+  }
+}
