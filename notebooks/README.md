@@ -6,6 +6,7 @@
 
 ## 配套入口
 
+- [AI Engineering Lab · 独立课程站](https://logic77lhl.github.io/ai-engineering-lab/)：先按目标选路线、搜课程，再打开仓库 Notebook 实际运行；本站不嵌入其他站点。
 - [全部站点 · logic77lhl](https://logic77lhl.github.io/sites/)：检索个人站点目录，发现课程之外的学习项目和在线 Demo。
 - [HF 探索打卡](https://logic77lhl.github.io/hf-quest/)：规划 Hugging Face 的 42 课路径并记录探索进度；课程代码与实验见下方索引。
 - [十三个尝试](https://logic77lhl.github.io/)：查看实际项目与在线 Demo；本目录聚焦课程化、可复现的练习。

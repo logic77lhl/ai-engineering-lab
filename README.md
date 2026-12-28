@@ -29,6 +29,7 @@ uv sync --locked --group notebooks --extra web --extra pytorch
 
 ## 配套学习入口与项目展示
 
+- [AI Engineering Lab · 独立课程站](https://logic77lhl.github.io/ai-engineering-lab/)：按目标选路线、搜索 28 篇实战 Notebook，课程链接直接进入 GitHub 源码；不嵌入其他站点。
 - [全部站点 · logic77lhl](https://logic77lhl.github.io/sites/)：所有站点的分类目录，可按分类、技术栈和描述检索；用它发现其他可体验项目。
 - [HF 探索打卡 · Hugging Face 系统学习路径](https://logic77lhl.github.io/hf-quest/)：42 课学习路径、12 个探索任务与个人进度记录；用于规划和打卡，本仓库提供配套实验。
 - [logic77lhl · 十三个尝试](https://logic77lhl.github.io/)：13 个项目与 7 个在线 Demo 的作品集和项目复盘；用于查看课程之外的实际作品，本仓库侧重可复现的学习过程。

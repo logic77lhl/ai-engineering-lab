@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ee">
+    <meta name="description" content="从 Hugging Face 到 AI 系统、算法与全栈工程的 28 篇可运行中文实战 Notebook。看学习路线、选课程，直接打开源码动手。">
+    <title>AI Engineering Lab · 从模型到系统，动手做出来</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AI Engineering Lab 首页">
+        <span class="brand-mark">ae<span>/</span>lab</span>
+        <span class="brand-label">学习路线与实战目录</span>
+      </a>
+      <nav class="top-links" aria-label="站点导航">
+        <a href="#paths">学习路线</a>
+        <a href="#catalog">课程目录</a>
+        <a href="#about">怎么使用</a>
+        <a class="nav-github" href="https://github.com/logic77lhl/ai-engineering-lab" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> 一个可以亲手跑通的工程学习实验室</p>
+          <h1 id="hero-title">从模型到系统，<br><span>动手做出来。</span></h1>
+          <p class="hero-lede">不止调用 AI API。沿着一条连续的实战路线，从 Hugging Face 数据与模型工具，走到 PyTorch、Agent、后端、数据库和完整应用。</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#paths">先选一条路线 <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="https://github.com/logic77lhl/ai-engineering-lab" target="_blank" rel="noreferrer">新电脑开始学习 ↗</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">↳</span> 每一课都指向真实 Notebook；估算、模板和需额外硬件的部分会明确标注。</div>
+        </div>
+        <div class="hero-art" aria-label="学习路径从 Hugging Face 延伸到 AI 系统、软件工程和可运行项目">
+          <div class="art-caption">THE BUILD PATH <span>01 — 28</span></div>
+          <div class="art-node node-hf"><span>01–17</span><strong>Hugging Face</strong><small>data · models · agents</small></div>
+          <div class="art-connector connector-one"></div>
+          <div class="art-node node-ai"><span>18–22</span><strong>AI Systems</strong><small>train · reason · serve</small></div>
+          <div class="art-connector connector-two"></div>
+          <div class="art-node node-eng"><span>23–28</span><strong>Engineering</strong><small>algorithm · API · product</small></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-foot"><span>LEARN</span><span class="art-arrow">→</span><span>BUILD</span><span class="art-arrow">→</span><span>VERIFY</span></div>
+        </div>
+        <div class="hero-stats" aria-label="课程概况">
+          <div><strong>28</strong><span>实战 Notebook</span></div>
+          <div><strong>3</strong><span>连续学习路线</span></div>
+          <div><strong>1</strong><span>可运行全栈项目</span></div>
+          <div><strong>0</strong><span>普通练习所需 API Key</span></div>
+        </div>
+      </section>
+
+      <section class="section paths-section" id="paths" aria-labelledby="paths-title">
+        <div class="section-heading">
+          <div><p class="eyebrow eyebrow-dark">START WITH A GOAL</p><h2 id="paths-title">你想把什么做出来？</h2></div>
+          <p>不需要一上来从头刷完。按目标挑路线；每条路线都能回到具体课程和代码。</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card path-hf">
+            <div class="path-top"><span class="path-number">PATH 01</span><span class="path-range">01—17</span></div>
+            <h3>把 Hugging Face 用明白</h3>
+            <p>从 Hub、数据集和 tokenizer 开始，继续做推理、数据准备、RAG、Agent 与评测。</p>
+            <div class="path-tags"><span>模型与数据</span><span>RAG / Agent</span><span>评估</span></div>
+            <a href="#catalog" class="path-link" data-route="hf">浏览 17 篇课程 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="path-card path-ai">
+            <div class="path-top"><span class="path-number">PATH 02</span><span class="path-range">18—22</span></div>
+            <h3>理解 AI 系统怎么工作</h3>
+            <p>从 PyTorch 训练循环、机器学习基础和迷你 Transformer，走到可靠 Agent 与推理系统。</p>
+            <div class="path-tags"><span>PyTorch</span><span>ML / Transformer</span><span>推理</span></div>
+            <a href="#catalog" class="path-link" data-route="ai">浏览 5 篇课程 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="path-card path-eng">
+            <div class="path-top"><span class="path-number">PATH 03</span><span class="path-range">23—28</span></div>
+            <h3>把一个应用完整交付</h3>
+            <p>补齐算法、HTTP API、SQL 和浏览器前端，再把它们连成全栈应用并测试、部署。</p>
+            <div class="path-tags"><span>基础算法</span><span>前后端 / SQL</span><span>测试与部署</span></div>
+            <a href="#catalog" class="path-link" data-route="engineering">浏览 6 篇课程 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="route-footnote"><span class="route-line"></span><span>三条路线可以串起来：从模型实验，到系统理解，再到能运行、能验证的产品。</span></div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading catalog-heading">
+          <div><p class="eyebrow">THE NOTEBOOK INDEX</p><h2 id="catalog-title">按问题找课，打开就能练</h2></div>
+          <a class="text-link" href="https://github.com/logic77lhl/ai-engineering-lab/tree/main/notebooks" target="_blank" rel="noreferrer">查看仓库全部 Notebook ↗</a>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="sr-only">搜索课程</span>
+            <input id="course-search" type="search" placeholder="搜主题、工具或问题，例如：tokenizer、SQL、Agent" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="filters" role="group" aria-label="按路线筛选课程">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>28</span></button>
+            <button class="filter-chip" type="button" data-filter="hf" aria-pressed="false">HF 工程 <span>17</span></button>
+            <button class="filter-chip" type="button" data-filter="ai" aria-pressed="false">AI 系统 <span>5</span></button>
+            <button class="filter-chip" type="button" data-filter="engineering" aria-pressed="false">软件工程 <span>6</span></button>
+          </div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div id="course-groups" class="course-groups"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span>没有找到匹配课程。</span>
+          <button type="button" id="clear-search">清除搜索条件</button>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="about" aria-labelledby="workflow-title">
+        <div class="workflow-copy">
+          <p class="eyebrow eyebrow-dark">A PRACTICAL WORKFLOW</p>
+          <h2 id="workflow-title">这是课程地图，<br>不是另一个嵌入式播放器。</h2>
+          <p>在这里选路线、查课程；点击课程会直接打开仓库中的 Notebook。克隆仓库后按 README 初始化环境，再在本机运行、修改和验证。学习进度与账号信息不由本网站收集。</p>
+          <a class="button button-ink" href="https://github.com/logic77lhl/ai-engineering-lab" target="_blank" rel="noreferrer">打开课程仓库 ↗</a>
+        </div>
+        <div class="workflow-steps">
+          <div class="workflow-step"><span>01</span><div><strong>选路线</strong><p>从 HF、AI 系统或软件工程切入。</p></div><i>↗</i></div>
+          <div class="workflow-step"><span>02</span><div><strong>克隆并配置</strong><p>Windows 可运行仓库脚本复现锁定环境。</p></div><i>↗</i></div>
+          <div class="workflow-step"><span>03</span><div><strong>跑实验、看证据</strong><p>在本机改代码，看真实输出与测试结果。</p></div><i>↗</i></div>
+        </div>
+      </section>
+
+      <section class="ecosystem" aria-labelledby="ecosystem-title">
+        <div class="ecosystem-heading">
+          <div><p class="eyebrow eyebrow-dark">PART OF A BIGGER LEARNING MAP</p><h2 id="ecosystem-title">每个站点各做一件事</h2></div>
+          <p>这些是彼此独立的网站，通过普通链接协作；不会把别的页面嵌进课程站。</p>
+        </div>
+        <div class="ecosystem-links">
+          <a href="https://logic77lhl.github.io/hf-quest/" target="_blank" rel="noreferrer"><span class="ecosystem-mark mark-hf">HF</span><span><strong>HF 探索打卡</strong><small>规划 HF 路径、做探索任务、记录进度</small></span><i>↗</i></a>
+          <a href="https://logic77lhl.github.io/stanford-ai-courses/" target="_blank" rel="noreferrer"><span class="ecosystem-mark mark-stanford">S</span><span><strong>Stanford AI 课程地图</strong><small>参考大学课程、学习方向和课程脉络</small></span><i>↗</i></a>
+          <a href="https://logic77lhl.github.io/ai-atlas/" target="_blank" rel="noreferrer"><span class="ecosystem-mark mark-atlas">◎</span><span><strong>AI 系统地图</strong><small>从概念关系补足系统全景</small></span><i>↗</i></a>
+          <a href="https://logic77lhl.github.io/sites/" target="_blank" rel="noreferrer"><span class="ecosystem-mark mark-sites">↗</span><span><strong>全部站点</strong><small>发现 logic77lhl 的其他独立项目</small></span><i>↗</i></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">ae<span>/</span>lab</span></a>
+      <span>AI Engineering Lab · 用真实练习连接模型、系统与软件工程</span>
+      <a href="https://github.com/logic77lhl/ai-engineering-lab" target="_blank" rel="noreferrer">源码与课程 ↗</a>
+    </footer>
+  </body>
+</html>
