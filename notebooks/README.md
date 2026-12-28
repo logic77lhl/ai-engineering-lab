@@ -4,6 +4,7 @@
 
 ## 配套入口
 
+- [全部站点 · logic77lhl](https://logic77lhl.github.io/sites/)：检索个人站点目录，发现课程之外的学习项目和在线 Demo。
 - [HF 探索打卡](https://logic77lhl.github.io/hf-quest/)：规划 Hugging Face 的 42 课路径并记录探索进度；课程代码与实验见下方索引。
 - [十三个尝试](https://logic77lhl.github.io/)：查看实际项目与在线 Demo；本目录聚焦课程化、可复现的练习。
 - [Stanford AI 课程地图](https://logic77lhl.github.io/stanford-ai-courses/) 和 [AI Atlas](https://logic77lhl.github.io/ai-atlas/)：扩展课程来源与 AI 主题地图。
